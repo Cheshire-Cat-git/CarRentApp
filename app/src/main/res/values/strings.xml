@@ -6,4 +6,10 @@
     <string name="auth_login">Sign in</string>
     <string name="error_email">Enter a valid email address</string>
     <string name="error_password">At least 6 characters</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_cars">Avalable Cars</string>
+    <string name="nav_profile">Profile</string>
+    <string name="map_placeholder">This is a map belive me</string>
+    <string name="cars_placeholder">This is a car list belive me</string>
+    <string name="logout">Log Out</string>
 </resources>

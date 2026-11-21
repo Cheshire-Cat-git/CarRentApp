@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mapFragment">
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.example.carrentapp.presentation.placeholders.MapFragment"
+        android:label="@string/nav_map"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/carsFragment"
+        android:name="com.example.carrentapp.presentation.placeholders.CarsFragment"
+        android:label="@string/nav_cars"
+        tools:layout="@layout/fragment_cars" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.carrentapp.presentation.ProfileFragment"
+        android:label="@string/nav_profile"
+        tools:layout="@layout/fragment_profile" />
+</navigation>
