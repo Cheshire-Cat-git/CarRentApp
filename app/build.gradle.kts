@@ -38,6 +38,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.biometric)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)

@@ -1,0 +1,8 @@
+package com.example.carrentapp.domain.usecases
+
+import com.example.carrentapp.data.model.Car
+import com.example.carrentapp.domain.repository.CarRepository
+
+class GetAvailableCarsUseCase(private val repo: CarRepository) {
+    suspend operator fun invoke(): Result<List<Car>> = repo.getAvailableCars()
+}

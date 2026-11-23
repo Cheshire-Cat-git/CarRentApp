@@ -22,6 +22,7 @@ slidingpanelayout = "1.2.0"
 glide = "4.16.0"
 playServicesMaps = "19.0.0"
 biometric = "1.1.0"
+swiperefreshlayout = "1.2.0"
 
 [libraries]
 biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
@@ -61,6 +62,7 @@ play-services-maps = { module = "com.google.android.gms:play-services-maps", ver
 
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 arch-core-testing = { module = "androidx.arch.core:core-testing", version = "2.2.0" }
+androidx-swiperefreshlayout = { group = "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swiperefreshlayout" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
