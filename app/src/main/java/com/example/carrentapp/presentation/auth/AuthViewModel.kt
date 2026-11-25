@@ -1,4 +1,4 @@
-package com.example.carrentapp.presentation
+package com.example.carrentapp.presentation.auth
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

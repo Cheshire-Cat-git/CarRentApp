@@ -18,4 +18,9 @@
     <string name="cars_empty">No available cars</string>
     <string name="cars_error">Couldn\'t update the list. Showing saved data.</string>
     <string name="car_price_per_minute">$%1$.2f / min</string>
+    <string name="car_details_select">Select a car to view details</string>
+    <string name="car_details_title">Car Details</string>
+    <string name="map_load_error">Couldn\'t load cars on map</string>
+    <string name="cars_retry">Retry</string>
+    <string name="map_sheet_details">View details</string>
 </resources>

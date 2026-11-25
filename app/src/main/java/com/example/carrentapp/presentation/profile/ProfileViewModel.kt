@@ -1,4 +1,4 @@
-package com.example.carrentapp.presentation
+package com.example.carrentapp.presentation.profile
 
 import androidx.lifecycle.ViewModel
 import com.example.carrentapp.domain.repository.SessionRepository

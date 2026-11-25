@@ -7,9 +7,18 @@
 
     <fragment
         android:id="@+id/mapFragment"
-        android:name="com.example.carrentapp.presentation.placeholders.MapFragment"
+        android:name="com.example.carrentapp.presentation.maps.MapFragment"
         android:label="@string/nav_map"
-        tools:layout="@layout/fragment_map" />
+        tools:layout="@layout/fragment_map">
+
+        <action
+            android:id="@+id/action_map_to_details"
+            app:destination="@id/carDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
 
     <navigation
         android:id="@+id/carsFlow"
@@ -29,17 +38,17 @@
                 app:popEnterAnim="@anim/slide_in_left"
                 app:popExitAnim="@anim/slide_out_right" />
         </fragment>
-
-        <fragment
-            android:id="@+id/carDetailsFragment"
-            android:name="your.package.presentation.cars.CarDetailsFragment"
-            android:label="@string/car_details_title"
-            tools:layout="@layout/fragment_car_details" />
     </navigation>
 
     <fragment
+        android:id="@+id/carDetailsFragment"
+        android:name="com.example.carrentapp.presentation.cars.CarDetailFragment"
+        android:label="@string/car_details_title"
+        tools:layout="@layout/fragment_car_detail" />
+
+    <fragment
         android:id="@+id/profileFragment"
-        android:name="your.package.presentation.profile.ProfileFragment"
+        android:name="com.example.carrentapp.presentation.profile.ProfileFragment"
         android:label="@string/nav_profile"
         tools:layout="@layout/fragment_profile" />
 </navigation>

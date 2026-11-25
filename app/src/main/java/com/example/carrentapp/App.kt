@@ -22,54 +22,22 @@ import com.example.carrentapp.domain.usecases.LoginUseCase
 import com.example.carrentapp.domain.usecases.LogoutUseCase
 import com.example.carrentapp.domain.usecases.ObserveTripsUseCase
 import com.example.carrentapp.presentation.cars.CarsViewModel
-import com.example.carrentapp.presentation.ProfileViewModel
+import com.example.carrentapp.presentation.common.applyToApp
+import com.example.carrentapp.presentation.maps.MapViewModel
+import com.example.carrentapp.presentation.profile.ProfileViewModel
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-class AppContainer(context: Context) {
-    val sessionRepository: SessionRepository = SessionRepositoryImpl(context)
-    val loginUseCase = LoginUseCase(sessionRepository)
-    val isLoggedInUseCase = IsLoggedInUseCase(sessionRepository)
-    val logoutUseCase = LogoutUseCase(sessionRepository)
-
-    private val database = Room.databaseBuilder(
-        context.applicationContext, AppDatabase::class.java, "car_share.db"
-    ).build()
-
-    private val okHttp = OkHttpClient.Builder()
-        .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
-        .build()
-
-    private val carApi: CarApi = Retrofit.Builder()
-        .baseUrl(ApiConfig.BASE_URL)
-        .client(okHttp)
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
-        .create(CarApi::class.java)
-
-    val profileViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
-        initializer {
-            ProfileViewModel(sessionRepository, logoutUseCase)
-        }
-    }
-
-    val carRepository: CarRepository = CarRepositoryImpl(carApi)
-    val getAvailableCarsUseCase = GetAvailableCarsUseCase(carRepository)
-
-    val carsViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
-        initializer { CarsViewModel(getAvailableCarsUseCase) }
-    }
-    val tripRepository: TripRepository = TripRepositoryImpl(database.tripDao())
-    val observeTripsUseCase = ObserveTripsUseCase(tripRepository)
-    val addTripUseCase = AddTripUseCase(tripRepository)
-}
-
 class App : Application() {
+
     lateinit var container: AppContainer
+        private set
+
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        container.settingsRepository.getThemeMode().applyToApp()
     }
 }

@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="24dp"
-    tools:context="com.example.carrentapp.presentation.ProfileFragment">
+    tools:context="com.example.carrentapp.presentation.profile.ProfileFragment">
 
     <TextView
         android:id="@+id/emailText"

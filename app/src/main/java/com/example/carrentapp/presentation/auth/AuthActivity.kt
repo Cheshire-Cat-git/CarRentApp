@@ -1,4 +1,4 @@
-package com.example.carrentapp.presentation
+package com.example.carrentapp.presentation.auth
 
 import android.content.Intent
 import android.os.Bundle
@@ -12,6 +12,7 @@ import com.example.carrentapp.App
 import com.example.carrentapp.R
 import com.example.carrentapp.databinding.ActivityAuthBinding
 import com.example.carrentapp.domain.usecases.LoginResult
+import com.example.carrentapp.presentation.MainActivity
 
 class AuthActivity : AppCompatActivity() {
 

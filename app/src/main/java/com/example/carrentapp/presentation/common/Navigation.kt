@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import com.example.carrentapp.App
 import com.example.carrentapp.AppContainer
-import com.example.carrentapp.presentation.AuthActivity
+import com.example.carrentapp.presentation.auth.AuthActivity
 import com.example.carrentapp.presentation.MainActivity
 
 fun Context.appContainer(): AppContainer =

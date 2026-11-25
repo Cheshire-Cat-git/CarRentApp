@@ -1,8 +1,13 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
-
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
 android {
     namespace = "com.example.carrentapp"
     compileSdk {
@@ -15,6 +20,11 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        manifestPlaceholders["MAPS_API_KEY"] = (localProperties.getProperty("MAPS_API_KEY")
+            ?: localProperties.getProperty("MAPS_API")
+            ?: project.findProperty("MAPS_API_KEY") as? String
+            ?: project.findProperty("MAPS_API") as? String
+            ?: "").trim()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -62,6 +72,7 @@ dependencies {
     implementation(libs.okhttp.logging)
     implementation(libs.work.runtime.ktx)
     implementation(libs.coroutines.android)
+    implementation(libs.play.services.maps)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

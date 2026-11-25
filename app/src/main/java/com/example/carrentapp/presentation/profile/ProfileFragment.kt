@@ -1,4 +1,4 @@
-package com.example.carrentapp.presentation
+package com.example.carrentapp.presentation.profile
 
 import android.os.Bundle
 import android.view.LayoutInflater

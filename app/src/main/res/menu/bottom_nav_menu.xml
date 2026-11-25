@@ -5,7 +5,7 @@
         android:icon="@drawable/ic_map"
         android:title="@string/nav_map" />
     <item
-        android:id="@+id/carsFragment"
+        android:id="@+id/carsFlow"
         android:icon="@drawable/ic_car"
         android:title="@string/nav_cars" />
     <item
