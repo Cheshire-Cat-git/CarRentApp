@@ -6,8 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
-import com.example.carrentapp.data.model.Trip
-import com.example.carrentapp.data.model.ThemeMode
+import com.example.carrentapp.domain.model.ThemeMode
+import com.example.carrentapp.domain.model.Trip
 import com.example.carrentapp.domain.repository.SettingsRepository
 import com.example.carrentapp.domain.usecases.login.GetUserEmailUseCase
 import com.example.carrentapp.domain.usecases.login.LogoutUseCase

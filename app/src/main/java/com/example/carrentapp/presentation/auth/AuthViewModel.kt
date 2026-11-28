@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.carrentapp.domain.usecases.login.IsLoggedInUseCase
-import com.example.carrentapp.domain.repository.LoginResult
+import com.example.carrentapp.domain.model.LoginResult
 import com.example.carrentapp.domain.usecases.login.LoginUseCase
 
 class AuthViewModel(

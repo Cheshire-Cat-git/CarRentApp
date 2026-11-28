@@ -1,13 +1,15 @@
 package com.example.carrentapp.domain.usecases.trip
 
-import com.example.carrentapp.data.model.Car
-import com.example.carrentapp.data.model.Rental
-import com.example.carrentapp.data.model.RentalStatus
+import com.example.carrentapp.domain.model.Car
+import com.example.carrentapp.domain.model.Rental
+import com.example.carrentapp.domain.model.RentalStatus
+import com.example.carrentapp.domain.model.ReserveResult
+import com.example.carrentapp.domain.repository.RentalReminders
 import com.example.carrentapp.domain.repository.RentalRepository
-import com.example.carrentapp.domain.repository.ReserveResult
 
 class ReserveCarUseCase(
     private val repo: RentalRepository,
+    private val reminders: RentalReminders,
     private val now: () -> Long = { System.currentTimeMillis() }
 ) {
     suspend operator fun invoke(car: Car): ReserveResult {
@@ -23,6 +25,7 @@ class ReserveCarUseCase(
                 finishedAt = null,
             )
         )
+        reminders.scheduleReservationReminder()
         return ReserveResult.Success
     }
 }

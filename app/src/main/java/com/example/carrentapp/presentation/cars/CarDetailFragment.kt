@@ -12,11 +12,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.example.carrentapp.R
-import com.example.carrentapp.data.model.Car
-import com.example.carrentapp.data.model.Rental
-import com.example.carrentapp.data.model.RentalStatus
-import com.example.carrentapp.data.model.calculateCost
 import com.example.carrentapp.databinding.FragmentCarDetailBinding
+import com.example.carrentapp.domain.model.Car
+import com.example.carrentapp.domain.model.Rental
+import com.example.carrentapp.domain.model.RentalStatus
+import com.example.carrentapp.domain.model.calculateCost
+import com.example.carrentapp.domain.model.reservationExpiresAt
 import com.example.carrentapp.presentation.common.appContainer
 import com.example.carrentapp.presentation.rental.RentalViewModel
 import kotlinx.coroutines.launch
@@ -124,7 +125,7 @@ class CarDetailFragment : Fragment() {
 
                 mine.status == RentalStatus.RESERVED -> {
                     rentalStatus.setText(R.string.rental_status_reserved)
-                    rentalTimer.isVisible = false
+                    showCountdown(mine)
                     rentalEstimate.isVisible = false
                     pickupButton.isVisible = true
                     cancelButton.isVisible = true
@@ -150,6 +151,7 @@ class CarDetailFragment : Fragment() {
     }
 
     private fun showTimer(rental: Rental, running: Boolean) = with(binding) {
+        rentalTimer.isCountDown = false
         val startedAt = rental.startedAt ?: return
         val endAt = rental.finishedAt ?: System.currentTimeMillis()
 
@@ -179,6 +181,15 @@ class CarDetailFragment : Fragment() {
     private fun stopTimer() {
         binding.rentalTimer.stop()
         binding.rentalTimer.setOnChronometerTickListener(null)
+    }
+
+    private fun showCountdown(rental: Rental) = with(binding) {
+        val remaining = (rental.reservationExpiresAt() - System.currentTimeMillis()).coerceAtLeast(0)
+
+        rentalTimer.isVisible = true
+        rentalTimer.isCountDown = true
+        rentalTimer.base = SystemClock.elapsedRealtime() + remaining
+        rentalTimer.start()
     }
 
     override fun onDestroyView() {

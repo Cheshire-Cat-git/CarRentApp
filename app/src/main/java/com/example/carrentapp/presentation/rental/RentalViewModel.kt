@@ -5,10 +5,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.carrentapp.data.model.Car
-import com.example.carrentapp.data.model.Rental
-import com.example.carrentapp.domain.repository.FinishResult
-import com.example.carrentapp.domain.repository.ReserveResult
+import com.example.carrentapp.domain.model.Car
+import com.example.carrentapp.domain.model.FinishResult
+import com.example.carrentapp.domain.model.Rental
+import com.example.carrentapp.domain.model.ReserveResult
 import com.example.carrentapp.domain.repository.SettingsRepository
 import com.example.carrentapp.domain.usecases.trip.CancelReservationUseCase
 import com.example.carrentapp.domain.usecases.trip.ConfirmPickupUseCase
@@ -45,6 +45,7 @@ class RentalViewModel(
     }
 
     suspend fun onCancelReservationClick() = cancelReservation()
+
     suspend fun onPickupClick() {
         if (settings.isBiometricRequired()) {
             _events.trySend(RentalEvent.RequestBiometric)
@@ -54,7 +55,11 @@ class RentalViewModel(
     }
 
     suspend fun onPickupConfirmed() {
-        if (confirmPickup()) _events.trySend(RentalEvent.RentalStarted)
+        if (confirmPickup()) {
+            _events.trySend(RentalEvent.RentalStarted)
+        } else {
+            _events.trySend(RentalEvent.Message(RentalMessage.RESERVATION_INACTIVE))
+        }
     }
 
     fun onFinishClick() {

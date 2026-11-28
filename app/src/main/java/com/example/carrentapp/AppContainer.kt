@@ -13,6 +13,7 @@ import com.example.carrentapp.data.local.AppDatabase
 import com.example.carrentapp.data.model.ApiConfig
 import com.example.carrentapp.data.model.CarApi
 import com.example.carrentapp.domain.repository.CarRepository
+import com.example.carrentapp.domain.repository.RentalReminders
 import com.example.carrentapp.domain.repository.RentalRepository
 import com.example.carrentapp.domain.repository.SessionRepository
 import com.example.carrentapp.domain.repository.SettingsRepository
@@ -25,6 +26,7 @@ import com.example.carrentapp.domain.usecases.login.LogoutUseCase
 import com.example.carrentapp.domain.usecases.trip.AddTripUseCase
 import com.example.carrentapp.domain.usecases.trip.CancelReservationUseCase
 import com.example.carrentapp.domain.usecases.trip.ConfirmPickupUseCase
+import com.example.carrentapp.domain.usecases.trip.ExpireReservationUseCase
 import com.example.carrentapp.domain.usecases.trip.FinishRentalUseCase
 import com.example.carrentapp.domain.usecases.trip.ObserveRentalUseCase
 import com.example.carrentapp.domain.usecases.trip.ObserveTripsUseCase
@@ -33,8 +35,8 @@ import com.example.carrentapp.domain.usecases.trip.ReserveCarUseCase
 import com.example.carrentapp.presentation.cars.CarsViewModel
 import com.example.carrentapp.presentation.maps.MapViewModel
 import com.example.carrentapp.presentation.profile.ProfileViewModel
+import com.example.carrentapp.data.SharedPrefsRentalRepository
 import com.example.carrentapp.presentation.rental.RentalViewModel
-import com.example.carrentapp.presentation.rental.SharedPrefsRentalRepository
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -84,10 +86,14 @@ class AppContainer(context: Context) {
 
     val rentalRepository: RentalRepository = SharedPrefsRentalRepository(context)
     val observeRentalUseCase = ObserveRentalUseCase(rentalRepository)
-    val reserveCarUseCase = ReserveCarUseCase(rentalRepository)
-    val cancelReservationUseCase = CancelReservationUseCase(rentalRepository)
-    val confirmPickupUseCase = ConfirmPickupUseCase(rentalRepository)
-    val finishRentalUseCase = FinishRentalUseCase(rentalRepository, addTripUseCase)
+        val rentalReminders: RentalReminders = WorkManagerRentalReminders(context)
+
+    val reserveCarUseCase = ReserveCarUseCase(rentalRepository, rentalReminders)
+    val cancelReservationUseCase = CancelReservationUseCase(rentalRepository, rentalReminders)
+    val confirmPickupUseCase = ConfirmPickupUseCase(rentalRepository, rentalReminders)
+    val finishRentalUseCase = FinishRentalUseCase(rentalRepository, addTripUseCase, rentalReminders)
+
+    val expireReservationUseCase = ExpireReservationUseCase(rentalRepository, rentalReminders)
 
     val profileViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
         initializer {

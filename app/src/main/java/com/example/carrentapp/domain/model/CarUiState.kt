@@ -1,6 +1,4 @@
-package com.example.carrentapp.domain.repository
-
-import com.example.carrentapp.data.model.CarListItem
+package com.example.carrentapp.domain.model
 
 sealed interface CarUiState {
     data object Loading : CarUiState

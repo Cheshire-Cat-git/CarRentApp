@@ -1,6 +1,6 @@
 package com.example.carrentapp.domain.repository
 
-import com.example.carrentapp.data.model.ThemeMode
+import com.example.carrentapp.domain.model.ThemeMode
 
 interface SettingsRepository {
     fun getThemeMode(): ThemeMode

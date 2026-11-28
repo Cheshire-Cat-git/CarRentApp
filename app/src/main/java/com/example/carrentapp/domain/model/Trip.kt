@@ -1,4 +1,4 @@
-package com.example.carrentapp.data.model
+package com.example.carrentapp.domain.model
 
 data class Trip(
     val id: Long = 0,

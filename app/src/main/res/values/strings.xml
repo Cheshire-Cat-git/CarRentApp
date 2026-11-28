@@ -7,10 +7,8 @@
     <string name="error_email">Enter a valid email address</string>
     <string name="error_password">At least 6 characters</string>
     <string name="nav_map">Map</string>
-    <string name="nav_cars">Avalable Cars</string>
+    <string name="nav_cars">Available Cars</string>
     <string name="nav_profile">Profile</string>
-    <string name="map_placeholder">This is a map belive me</string>
-    <string name="cars_placeholder">This is a car list belive me</string>
     <string name="logout">Log Out</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="cars_section_electric">Electric</string>
@@ -35,32 +33,44 @@
     <string name="rental_other_car">You already have a rental: %1$s</string>
     <string name="rental_already_active">You already have an active rental</string>
     <string name="rental_trip_saved">Trip saved to your history</string>
-    <string name="rental_save_failed">Couldn\'t save the trip. Check your connection and tap Save trip</string>
+    <string name="rental_save_failed">Couldn\'t save the trip. We\'ll retry when you\'re online, or tap Save trip</string>
     <string name="biometric_title">Confirm pickup</string>
     <string name="biometric_subtitle">Touch the sensor to confirm you are taking the car</string>
     <string name="biometric_cancel">Cancel</string>
     <string name="biometric_not_enrolled">Add a fingerprint in your phone settings</string>
     <string name="biometric_unavailable">Biometrics are not available on this device. You can turn off the fingerprint requirement in Profile</string>
-
-    <!-- Profile -->
     <string name="profile_account">Account</string>
     <string name="profile_signed_in_as">Signed in as</string>
     <string name="profile_settings">Settings</string>
     <string name="profile_logout">Log out</string>
     <string name="profile_logout_blocked">Finish your rental to log out</string>
-
-    <!-- Settings -->
     <string name="settings_theme">Theme</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_biometric_required">Require fingerprint to start a rental</string>
-
-    <!-- Trip history -->
     <string name="profile_trip_history">Trip history</string>
     <string name="trip_history_empty">No trips yet</string>
     <string name="trip_history_error">Couldn\'t update trip history</string>
     <string name="trips_summary">Trips: %1$d · Total: $%2$.2f</string>
     <string name="trip_duration_min">%1$d min</string>
     <string name="trip_cost">$%1$.2f</string>
+    <string name="notification_channel_name">Active rental</string>
+    <string name="notification_channel_description">Shows the timer and cost while you are renting a car</string>
+    <string name="notification_rental_title">Rental: %1$s</string>
+    <string name="notification_rental_cost">Cost so far: $%1$.2f</string>
+    <string name="notification_rental_idle">Updating rental…</string>
+    <string name="reminders_channel_name">Reminders</string>
+    <string name="reminders_channel_description">Reservation reminders and trip status</string>
+    <string name="reminder_reservation_title">Your reservation is waiting</string>
+    <string name="reminder_reservation_text">Your reservation for %1$s expires soon. Start the rental or cancel it.</string>
+    <string name="reminder_trip_saved_title">Trip saved</string>
+    <string name="reminder_trip_saved_text">Your trip was saved to your history.</string>
+    <string name="notification_reserved_title">Reserved: %1$s</string>
+    <string name="notification_reserved_text">Start the rental before the countdown ends</string>
+    <string name="notification_action_start">Start rental</string>
+    <string name="notification_action_cancel">Cancel</string>
+    <string name="reminder_reservation_expired_title">Reservation expired</string>
+    <string name="reminder_reservation_expired_text">%1$s has been released</string>
+    <string name="rental_reservation_inactive">The reservation is no longer active</string>
 </resources>

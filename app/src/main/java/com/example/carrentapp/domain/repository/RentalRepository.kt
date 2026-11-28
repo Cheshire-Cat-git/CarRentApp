@@ -1,6 +1,6 @@
 package com.example.carrentapp.domain.repository
 
-import com.example.carrentapp.data.model.Rental
+import com.example.carrentapp.domain.model.Rental
 import kotlinx.coroutines.flow.Flow
 
 interface RentalRepository {

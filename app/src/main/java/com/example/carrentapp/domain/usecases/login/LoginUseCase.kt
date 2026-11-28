@@ -1,6 +1,6 @@
 package com.example.carrentapp.domain.usecases.login
 
-import com.example.carrentapp.domain.repository.LoginResult
+import com.example.carrentapp.domain.model.LoginResult
 import com.example.carrentapp.domain.repository.SessionRepository
 
 class LoginUseCase(private val session: SessionRepository) {

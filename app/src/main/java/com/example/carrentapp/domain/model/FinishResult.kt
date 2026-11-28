@@ -1,4 +1,4 @@
-package com.example.carrentapp.domain.repository
+package com.example.carrentapp.domain.model
 
 sealed interface FinishResult {
     data object Saved : FinishResult

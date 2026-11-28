@@ -1,6 +1,8 @@
 package com.example.carrentapp.data.model
 
-fun CarDto.toDomain() = Car(
+import com.example.carrentapp.domain.model.Car
+
+fun CarDto.toDomain(): Car = Car(
     id = id,
     model = model,
     pricePerMinute = pricePerMinute,
