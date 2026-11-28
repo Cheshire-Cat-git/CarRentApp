@@ -14,4 +14,7 @@ class TripRepositoryImpl(private val dao: TripDao) : TripRepository {
         dao.observeAll().map { list -> list.map { it.toDomain() } }
 
     override suspend fun addTrip(trip: Trip) = dao.insert(trip.toEntity())
+
+    override suspend fun refreshTrips() {
+    }
 }

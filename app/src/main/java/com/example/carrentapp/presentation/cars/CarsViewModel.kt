@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.carrentapp.data.model.Car
 import com.example.carrentapp.data.model.CarListItem
 import com.example.carrentapp.data.model.CarSection
-import com.example.carrentapp.domain.CarsUiState
-import com.example.carrentapp.domain.usecases.GetAvailableCarsUseCase
+import com.example.carrentapp.domain.repository.CarUiState
+import com.example.carrentapp.domain.usecases.cars.GetAvailableCarsUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -19,8 +19,8 @@ class CarsViewModel(
     private val getAvailableCars: GetAvailableCarsUseCase
 ) : ViewModel() {
 
-    private val _state = MutableLiveData<CarsUiState>(CarsUiState.Loading)
-    val state: LiveData<CarsUiState> = _state
+    private val _state = MutableLiveData<CarUiState>(CarUiState.Loading)
+    val state: LiveData<CarUiState> = _state
 
     private val _isRefreshing = MutableLiveData(false)
     val isRefreshing: LiveData<Boolean> = _isRefreshing
@@ -37,22 +37,22 @@ class CarsViewModel(
         if (loadJob?.isActive == true) return
 
         loadJob = viewModelScope.launch {
-            val hasContent = _state.value is CarsUiState.Content
+            val hasContent = _state.value is CarUiState.Content
 
             if (fromSwipe) {
                 _isRefreshing.value = true
             } else if (!hasContent) {
-                _state.value = CarsUiState.Loading
+                _state.value = CarUiState.Loading
             }
 
             getAvailableCars().fold(
                 onSuccess = { cars ->
                     _state.value =
-                        if (cars.isEmpty()) CarsUiState.Empty
-                        else CarsUiState.Content(buildItems(cars))
+                        if (cars.isEmpty()) CarUiState.Empty
+                        else CarUiState.Content(buildItems(cars))
                 },
                 onFailure = {
-                    if (hasContent) _errors.send(Unit) else _state.value = CarsUiState.Error
+                    if (hasContent) _errors.send(Unit) else _state.value = CarUiState.Error
                 }
             )
 

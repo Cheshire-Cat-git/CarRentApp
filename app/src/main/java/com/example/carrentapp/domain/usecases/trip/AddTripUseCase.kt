@@ -1,4 +1,4 @@
-package com.example.carrentapp.domain.usecases
+package com.example.carrentapp.domain.usecases.trip
 
 import com.example.carrentapp.data.model.Trip
 import com.example.carrentapp.domain.repository.TripRepository

@@ -1,11 +1,7 @@
-package com.example.carrentapp.domain.usecases
+package com.example.carrentapp.domain.usecases.login
 
+import com.example.carrentapp.domain.repository.LoginResult
 import com.example.carrentapp.domain.repository.SessionRepository
-
-sealed interface LoginResult {
-    data object Success : LoginResult
-    data class Invalid(val emailInvalid: Boolean, val passwordInvalid: Boolean) : LoginResult
-}
 
 class LoginUseCase(private val session: SessionRepository) {
 
@@ -20,12 +16,4 @@ class LoginUseCase(private val session: SessionRepository) {
         session.saveSession(email.trim())
         return LoginResult.Success
     }
-}
-
-class IsLoggedInUseCase(private val session: SessionRepository) {
-    operator fun invoke(): Boolean = session.isLoggedIn()
-}
-
-class LogoutUseCase(private val session: SessionRepository) {
-    operator fun invoke() = session.clear()
 }

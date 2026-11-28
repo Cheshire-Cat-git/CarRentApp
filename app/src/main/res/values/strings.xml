@@ -23,4 +23,44 @@
     <string name="map_load_error">Couldn\'t load cars on map</string>
     <string name="cars_retry">Retry</string>
     <string name="map_sheet_details">View details</string>
+    <string name="car_reserve">Reserve</string>
+    <string name="car_cancel_reservation">Cancel reservation</string>
+    <string name="car_pickup">I\'m at the car</string>
+    <string name="car_finish">Finish rental</string>
+    <string name="car_save_trip">Save trip</string>
+    <string name="rental_status_reserved">Reserved</string>
+    <string name="rental_status_active">Rental in progress</string>
+    <string name="rental_status_unsaved">Trip finished, not saved yet</string>
+    <string name="rental_cost_estimate">Cost: $%1$.2f</string>
+    <string name="rental_other_car">You already have a rental: %1$s</string>
+    <string name="rental_already_active">You already have an active rental</string>
+    <string name="rental_trip_saved">Trip saved to your history</string>
+    <string name="rental_save_failed">Couldn\'t save the trip. Check your connection and tap Save trip</string>
+    <string name="biometric_title">Confirm pickup</string>
+    <string name="biometric_subtitle">Touch the sensor to confirm you are taking the car</string>
+    <string name="biometric_cancel">Cancel</string>
+    <string name="biometric_not_enrolled">Add a fingerprint in your phone settings</string>
+    <string name="biometric_unavailable">Biometrics are not available on this device. You can turn off the fingerprint requirement in Profile</string>
+
+    <!-- Profile -->
+    <string name="profile_account">Account</string>
+    <string name="profile_signed_in_as">Signed in as</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_logout_blocked">Finish your rental to log out</string>
+
+    <!-- Settings -->
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_biometric_required">Require fingerprint to start a rental</string>
+
+    <!-- Trip history -->
+    <string name="profile_trip_history">Trip history</string>
+    <string name="trip_history_empty">No trips yet</string>
+    <string name="trip_history_error">Couldn\'t update trip history</string>
+    <string name="trips_summary">Trips: %1$d · Total: $%2$.2f</string>
+    <string name="trip_duration_min">%1$d min</string>
+    <string name="trip_cost">$%1$.2f</string>
 </resources>

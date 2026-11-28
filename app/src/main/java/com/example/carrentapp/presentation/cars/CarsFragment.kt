@@ -15,7 +15,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.carrentapp.R
 import com.example.carrentapp.data.model.Car
 import com.example.carrentapp.databinding.FragmentCarsBinding
-import com.example.carrentapp.domain.CarsUiState
+import com.example.carrentapp.domain.repository.CarUiState
 import com.example.carrentapp.presentation.common.appContainer
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -55,18 +55,18 @@ class CarsFragment : Fragment() {
 
         viewModel.state.observe(viewLifecycleOwner) { state ->
             when (state) {
-                is CarsUiState.Content -> {
+                is CarUiState.Content -> {
                     adapter.submitList(state.items)
                     binding.emptyText.isVisible = false
                 }
-                is CarsUiState.Empty -> {
+                is CarUiState.Empty -> {
                     adapter.submitList(emptyList())
                     binding.emptyText.isVisible = true
                 }
-                is CarsUiState.Loading -> {
+                is CarUiState.Loading -> {
                     // Handled by swipeRefresh
                 }
-                is CarsUiState.Error -> {
+                is CarUiState.Error -> {
                     adapter.submitList(emptyList())
                     binding.emptyText.isVisible = true
                 }

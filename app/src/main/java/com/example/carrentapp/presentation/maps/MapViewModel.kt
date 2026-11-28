@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.carrentapp.data.model.Car
-import com.example.carrentapp.domain.usecases.GetAvailableCarsUseCase
+import com.example.carrentapp.domain.usecases.cars.GetAvailableCarsUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow

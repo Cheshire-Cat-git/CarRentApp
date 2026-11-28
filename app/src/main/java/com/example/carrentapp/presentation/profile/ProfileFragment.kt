@@ -4,11 +4,20 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.carrentapp.R
 import com.example.carrentapp.databinding.FragmentProfileBinding
+import com.example.carrentapp.data.model.ThemeMode
 import com.example.carrentapp.presentation.common.appContainer
+import com.example.carrentapp.presentation.common.applyToApp
 import com.example.carrentapp.presentation.common.openAuthScreen
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 class ProfileFragment : Fragment() {
 
@@ -18,6 +27,8 @@ class ProfileFragment : Fragment() {
     private val viewModel: ProfileViewModel by viewModels {
         requireContext().appContainer().profileViewModelFactory
     }
+
+    private val tripsAdapter = TripsAdapter()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,6 +43,76 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.emailText.text = viewModel.email
+        binding.tripsList.adapter = tripsAdapter
+
+        setupSettings()
+        setupTrips()
+        setupLogout()
+    }
+
+    private fun setupSettings() {
+        // Тема: ViewModel источник правды, кнопки только отражают его состояние
+        viewModel.themeMode.observe(viewLifecycleOwner) { mode ->
+            val buttonId = buttonIdFor(mode)
+            if (binding.themeToggleGroup.checkedButtonId != buttonId) {
+                binding.themeToggleGroup.check(buttonId)
+            }
+        }
+
+        binding.themeToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val mode = modeFor(checkedId)
+            if (mode != viewModel.themeMode.value) {
+                viewModel.onThemeSelected(mode)   // сохраняем в SharedPreferences
+                mode.applyToApp()                 // применяем: Activity пересоздаётся
+            }
+        }
+
+        // Биометрия
+        viewModel.biometricRequired.observe(viewLifecycleOwner) { required ->
+            if (binding.biometricSwitch.isChecked != required) {
+                binding.biometricSwitch.isChecked = required
+            }
+        }
+
+        binding.biometricSwitch.setOnCheckedChangeListener { _, checked ->
+            viewModel.onBiometricRequiredChanged(checked)
+        }
+    }
+
+    private fun setupTrips() {
+        binding.swipeRefresh.setOnRefreshListener { viewModel.refresh() }
+
+        viewModel.trips.observe(viewLifecycleOwner) { trips ->
+            tripsAdapter.submitList(trips)
+            updateEmptyState()
+        }
+
+        viewModel.summary.observe(viewLifecycleOwner) { summary ->
+            binding.tripsSummary.isVisible = summary.count > 0
+            binding.tripsSummary.text =
+                getString(R.string.trips_summary, summary.count, summary.total)
+        }
+
+        viewModel.isRefreshing.observe(viewLifecycleOwner) { refreshing ->
+            binding.swipeRefresh.isRefreshing = refreshing
+            updateEmptyState()
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errors.collect {
+                    Snackbar.make(binding.root, R.string.trip_history_error, Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    private fun setupLogout() {
+        viewModel.hasRental.observe(viewLifecycleOwner) { hasRental ->
+            binding.logoutButton.isEnabled = !hasRental
+            binding.logoutHint.isVisible = hasRental
+        }
 
         binding.logoutButton.setOnClickListener {
             viewModel.onLogoutClick()
@@ -39,8 +120,27 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    private fun updateEmptyState() {
+        val isEmpty = viewModel.trips.value.isNullOrEmpty()
+        val isLoading = viewModel.isRefreshing.value == true
+        binding.tripsEmptyText.isVisible = isEmpty && !isLoading
+    }
+
+    private fun buttonIdFor(mode: ThemeMode): Int = when (mode) {
+        ThemeMode.SYSTEM -> R.id.themeSystemButton
+        ThemeMode.LIGHT -> R.id.themeLightButton
+        ThemeMode.DARK -> R.id.themeDarkButton
+    }
+
+    private fun modeFor(buttonId: Int): ThemeMode = when (buttonId) {
+        R.id.themeLightButton -> ThemeMode.LIGHT
+        R.id.themeDarkButton -> ThemeMode.DARK
+        else -> ThemeMode.SYSTEM
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
+        binding.tripsList.adapter = null
         _binding = null
     }
 }

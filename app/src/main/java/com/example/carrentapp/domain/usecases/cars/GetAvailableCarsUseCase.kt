@@ -1,4 +1,4 @@
-package com.example.carrentapp.domain.usecases
+package com.example.carrentapp.domain.usecases.cars
 
 import com.example.carrentapp.data.model.Car
 import com.example.carrentapp.domain.repository.CarRepository
