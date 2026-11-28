@@ -2,7 +2,7 @@ package com.example.carrentapp.data
 
 import android.content.Context
 import androidx.core.content.edit
-import com.example.carrentapp.data.model.ThemeMode
+import com.example.carrentapp.domain.model.ThemeMode
 import com.example.carrentapp.domain.repository.SettingsRepository
 
 class SettingsRepositoryImpl(context: Context) : SettingsRepository {

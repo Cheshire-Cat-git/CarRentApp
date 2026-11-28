@@ -3,7 +3,7 @@ package com.example.carrentapp.presentation.cars
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.carrentapp.data.model.Car
+import com.example.carrentapp.domain.model.Car
 
 class SelectedCarViewModel : ViewModel() {
 

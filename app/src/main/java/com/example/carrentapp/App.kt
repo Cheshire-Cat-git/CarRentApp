@@ -12,5 +12,6 @@ class App : Application() {
         super.onCreate()
         container = AppContainer(this)
         container.settingsRepository.getThemeMode().applyToApp()
+        Notifications.createChannels(this)
     }
 }

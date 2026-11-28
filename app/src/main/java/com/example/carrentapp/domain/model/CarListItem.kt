@@ -1,6 +1,4 @@
-package com.example.carrentapp.data.model
-
-enum class CarSection { ELECTRIC, FUEL }
+package com.example.carrentapp.domain.model
 
 sealed interface CarListItem {
     data class Header(val section: CarSection) : CarListItem

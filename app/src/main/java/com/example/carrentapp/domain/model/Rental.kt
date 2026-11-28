@@ -1,4 +1,4 @@
-package com.example.carrentapp.data.model
+package com.example.carrentapp.domain.model
 
 import kotlin.math.ceil
 import kotlin.math.roundToLong

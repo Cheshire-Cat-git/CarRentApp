@@ -1,17 +1,9 @@
 package com.example.carrentapp.presentation.maps
 
-import android.Manifest
-import android.annotation.SuppressLint
-import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -21,25 +13,24 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.target.CustomTarget
-import com.bumptech.glide.request.transition.Transition
 import com.example.carrentapp.R
-import com.example.carrentapp.data.model.Car
 import com.example.carrentapp.databinding.FragmentMapBinding
+import com.example.carrentapp.domain.model.Car
 import com.example.carrentapp.presentation.cars.SelectedCarViewModel
 import com.example.carrentapp.presentation.common.appContainer
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
-class MapFragment : Fragment() {
+class MapFragment : Fragment(), OnMapReadyCallback {
 
     private var _binding: FragmentMapBinding? = null
     private val binding get() = _binding!!
@@ -47,14 +38,14 @@ class MapFragment : Fragment() {
     private val viewModel: MapViewModel by viewModels {
         requireContext().appContainer().mapViewModelFactory
     }
+
     private val selectedCarViewModel: SelectedCarViewModel by activityViewModels()
 
     private var googleMap: GoogleMap? = null
-    private val iconFactory by lazy { MarkerIconFactory(requireContext()) }
+    private lateinit var sheetBehavior: BottomSheetBehavior<View>
+    private lateinit var iconFactory: MarkerIconFactory
 
-    private lateinit var sheetBehavior: BottomSheetBehavior<LinearLayout>
-
-    private val photoTargets = mutableListOf<CustomTarget<Bitmap>>()
+    private val markersMap = mutableMapOf<String, Marker>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -68,35 +59,16 @@ class MapFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupBottomSheet()
+        iconFactory = MarkerIconFactory(requireContext())
 
-        val mapFragment =
-            childFragmentManager.findFragmentById(R.id.mapContainer) as SupportMapFragment
-        mapFragment.getMapAsync { map ->
-            googleMap = map
-            setupMap(map)
-            showCars()
-            updateMapPadding()
-        }
+        val mapFragment = childFragmentManager.findFragmentById(R.id.mapContainer) as? SupportMapFragment
+        mapFragment?.getMapAsync(this)
 
-        viewModel.cars.observe(viewLifecycleOwner) { showCars() }
-
-        viewModel.sheetCar.observe(viewLifecycleOwner) { car ->
-            if (car != null) showSheet(car) else hideSheet()
-        }
-
-        viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            binding.progress.isVisible = loading
-        }
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.errors.collect { showLoadError() }
-            }
-        }
+        setupSheet()
+        observeViewModel()
     }
 
-    private fun setupBottomSheet() {
+    private fun setupSheet() {
         sheetBehavior = BottomSheetBehavior.from(binding.carSheet)
         sheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
 
@@ -139,6 +111,7 @@ class MapFragment : Fragment() {
     private fun hideSheet() {
         sheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
     }
+
     private fun updateMapPadding() {
         val bottom =
             if (sheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) binding.carSheet.height else 0
@@ -149,96 +122,93 @@ class MapFragment : Fragment() {
         map.uiSettings.isZoomControlsEnabled = true
         map.uiSettings.isMapToolbarEnabled = false
 
+        val initialPosition = LatLng(55.751244, 37.618423)
+        map.moveCamera(
+            CameraUpdateFactory.newCameraPosition(
+                CameraPosition.Builder()
+                    .target(initialPosition)
+                    .zoom(10f)
+                    .build()
+            )
+        )
+
         map.setOnMarkerClickListener { marker ->
-            (marker.tag as? Car)?.let { car ->
-                viewModel.onCarSelected(car)
-                map.animateCamera(CameraUpdateFactory.newLatLng(marker.position))
-            }
+            val car = marker.tag as? Car ?: return@setOnMarkerClickListener false
+            viewModel.onMarkerClick(car)
             true
         }
 
-        map.setOnMapClickListener { viewModel.onSheetDismissed() }
+        map.setOnMapClickListener {
+            hideSheet()
+        }
     }
-    private fun showCars() {
+
+    private fun renderCars(cars: List<Car>) {
         val map = googleMap ?: return
-        val cars = viewModel.cars.value.orEmpty()
 
-        clearPhotoTargets()
-        map.clear()
-        if (cars.isEmpty()) return
+        val currentCarIds = cars.map { it.id }.toSet()
+        val existingIds = markersMap.keys.toList()
 
-        val bounds = LatLngBounds.Builder()
+        for (id in existingIds) {
+            if (id !in currentCarIds) {
+                markersMap.remove(id)?.remove()
+            }
+        }
 
-        cars.forEach { car ->
+        for (car in cars) {
             val position = LatLng(car.lat, car.lng)
-            bounds.include(position)
+            val icon = iconFactory.placeholder
 
-            val marker = map.addMarker(
-                MarkerOptions()
-                    .position(position)
-                    .title(car.model)
-                    .icon(iconFactory.placeholder)
-            )
-            marker?.tag = car
-
-            val url = car.imageUrl
-            if (marker != null && !url.isNullOrBlank()) {
-                loadPhotoIcon(marker, url)
-            }
-        }
-
-        moveCameraToCars(map, cars, bounds.build())
-    }
-
-    private fun loadPhotoIcon(marker: Marker, url: String) {
-        val target = object : CustomTarget<Bitmap>(iconFactory.photoSizePx, iconFactory.photoSizePx) {
-            override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
-                marker.setIcon(iconFactory.fromPhoto(resource))
-            }
-
-            override fun onLoadCleared(placeholder: Drawable?) = Unit
-        }
-        photoTargets += target
-
-        Glide.with(this)
-            .asBitmap()
-            .load(url)
-            .circleCrop()
-            .into(target)
-    }
-
-    private fun moveCameraToCars(map: GoogleMap, cars: List<Car>, bounds: LatLngBounds) {
-        if (viewModel.sheetCar.value != null) return
-
-        if (cars.size == 1) {
-            val car = cars.first()
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(car.lat, car.lng), 14f))
-        } else {
-            val metrics = resources.displayMetrics
-            val padding = (64 * metrics.density).toInt()
-            map.moveCamera(
-                CameraUpdateFactory.newLatLngBounds(
-                    bounds, metrics.widthPixels, metrics.heightPixels, padding
+            val existing = markersMap[car.id]
+            if (existing != null) {
+                existing.position = position
+                existing.setIcon(icon)
+                existing.tag = car
+            } else {
+                val marker = map.addMarker(
+                    MarkerOptions()
+                        .position(position)
+                        .icon(icon)
+                        .title(car.model)
                 )
-            )
+                if (marker != null) {
+                    marker.tag = car
+                    markersMap[car.id] = marker
+                }
+            }
         }
     }
 
-    private fun showLoadError() {
-        Snackbar.make(binding.root, R.string.map_load_error, Snackbar.LENGTH_LONG)
-            .setAction(R.string.cars_retry) { viewModel.load() }
-            .show()
+    private fun observeViewModel() {
+        viewModel.cars.observe(viewLifecycleOwner) { cars ->
+            renderCars(cars)
+            binding.progress.isVisible = false
+        }
+
+        viewModel.sheetCar.observe(viewLifecycleOwner) { car ->
+            if (car != null) showSheet(car) else hideSheet()
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errors.collect {
+                    binding.progress.isVisible = false
+                    Snackbar.make(binding.root, R.string.map_load_error, Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
     }
 
-    private fun clearPhotoTargets() {
-        photoTargets.forEach { Glide.with(this).clear(it) }
-        photoTargets.clear()
+    override fun onMapReady(map: GoogleMap) {
+        googleMap = map
+        setupMap(map)
+        viewModel.cars.value?.let { renderCars(it) }
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
-        clearPhotoTargets()
+        markersMap.clear()
         googleMap = null
         _binding = null
+        super.onDestroyView()
     }
 }

@@ -1,9 +1,9 @@
 package com.example.carrentapp.data
 
 import com.example.carrentapp.data.local.TripDao
-import com.example.carrentapp.data.model.Trip
 import com.example.carrentapp.data.model.toDomain
 import com.example.carrentapp.data.model.toEntity
+import com.example.carrentapp.domain.model.Trip
 import com.example.carrentapp.domain.repository.TripRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

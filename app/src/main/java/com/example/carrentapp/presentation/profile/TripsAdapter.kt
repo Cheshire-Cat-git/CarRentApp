@@ -7,8 +7,8 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.carrentapp.R
-import com.example.carrentapp.data.model.Trip
 import com.example.carrentapp.databinding.ItemTripBinding
+import com.example.carrentapp.domain.model.Trip
 
 class TripsAdapter : ListAdapter<Trip, TripsAdapter.TripViewHolder>(DiffCallback) {
 

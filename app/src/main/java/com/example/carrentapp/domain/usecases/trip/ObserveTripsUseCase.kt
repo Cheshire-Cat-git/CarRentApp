@@ -1,6 +1,6 @@
 package com.example.carrentapp.domain.usecases.trip
 
-import com.example.carrentapp.data.model.Trip
+import com.example.carrentapp.domain.model.Trip
 import com.example.carrentapp.domain.repository.TripRepository
 import kotlinx.coroutines.flow.Flow
 

@@ -13,9 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.carrentapp.R
-import com.example.carrentapp.data.model.Car
 import com.example.carrentapp.databinding.FragmentCarsBinding
-import com.example.carrentapp.domain.repository.CarUiState
+import com.example.carrentapp.domain.model.Car
+import com.example.carrentapp.domain.model.CarUiState
 import com.example.carrentapp.presentation.common.appContainer
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -35,7 +35,7 @@ class CarsFragment : Fragment() {
 
     private fun onCarClicked(car: Car) {
         selectedCarViewModel.select(car)
-            findNavController().navigate(R.id.action_cars_to_details)
+        findNavController().navigate(R.id.action_cars_to_details)
     }
 
     override fun onCreateView(
@@ -64,7 +64,6 @@ class CarsFragment : Fragment() {
                     binding.emptyText.isVisible = true
                 }
                 is CarUiState.Loading -> {
-                    // Handled by swipeRefresh
                 }
                 is CarUiState.Error -> {
                     adapter.submitList(emptyList())

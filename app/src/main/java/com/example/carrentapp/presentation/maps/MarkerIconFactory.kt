@@ -18,13 +18,9 @@ class MarkerIconFactory(private val context: Context) {
     private val sizePx = (56 * density).toInt()
     private val borderPx = (3 * density).toInt()
 
-    // Размер, в который Glide должен уменьшить фото
     val photoSizePx = sizePx - 2 * borderPx
 
     private val whitePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
-
-    // BitmapDescriptorFactory можно использовать только после инициализации карты,
-    // поэтому создаём лениво, уже внутри onMapReady-колбэка
     val placeholder: BitmapDescriptor by lazy { createPlaceholder() }
 
     fun fromPhoto(photo: Bitmap): BitmapDescriptor {

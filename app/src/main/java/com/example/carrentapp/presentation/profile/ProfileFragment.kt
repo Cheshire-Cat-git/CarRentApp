@@ -12,7 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.carrentapp.R
 import com.example.carrentapp.databinding.FragmentProfileBinding
-import com.example.carrentapp.data.model.ThemeMode
+import com.example.carrentapp.domain.model.ThemeMode
 import com.example.carrentapp.presentation.common.appContainer
 import com.example.carrentapp.presentation.common.applyToApp
 import com.example.carrentapp.presentation.common.openAuthScreen
@@ -51,7 +51,6 @@ class ProfileFragment : Fragment() {
     }
 
     private fun setupSettings() {
-        // Тема: ViewModel источник правды, кнопки только отражают его состояние
         viewModel.themeMode.observe(viewLifecycleOwner) { mode ->
             val buttonId = buttonIdFor(mode)
             if (binding.themeToggleGroup.checkedButtonId != buttonId) {
@@ -63,12 +62,11 @@ class ProfileFragment : Fragment() {
             if (!isChecked) return@addOnButtonCheckedListener
             val mode = modeFor(checkedId)
             if (mode != viewModel.themeMode.value) {
-                viewModel.onThemeSelected(mode)   // сохраняем в SharedPreferences
-                mode.applyToApp()                 // применяем: Activity пересоздаётся
+                viewModel.onThemeSelected(mode)
+                mode.applyToApp()
             }
         }
 
-        // Биометрия
         viewModel.biometricRequired.observe(viewLifecycleOwner) { required ->
             if (binding.biometricSwitch.isChecked != required) {
                 binding.biometricSwitch.isChecked = required
