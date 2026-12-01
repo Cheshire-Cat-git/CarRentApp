@@ -15,11 +15,14 @@ import com.example.carrentapp.domain.usecases.trip.ConfirmPickupUseCase
 import com.example.carrentapp.domain.usecases.trip.FinishRentalUseCase
 import com.example.carrentapp.domain.usecases.trip.ObserveRentalUseCase
 import com.example.carrentapp.domain.usecases.trip.ReserveCarUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
-class RentalViewModel(
+@HiltViewModel
+class RentalViewModel @Inject constructor(
     observeRental: ObserveRentalUseCase,
     private val reserveCar: ReserveCarUseCase,
     private val cancelReservation: CancelReservationUseCase,

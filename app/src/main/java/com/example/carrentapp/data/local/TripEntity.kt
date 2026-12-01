@@ -5,7 +5,8 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "trips")
 data class TripEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @PrimaryKey val id: String,
+    val userId: String,
     val carId: String,
     val carModel: String,
     val startedAt: Long,

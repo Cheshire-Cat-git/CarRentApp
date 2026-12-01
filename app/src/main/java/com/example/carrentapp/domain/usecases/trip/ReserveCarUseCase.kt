@@ -4,12 +4,14 @@ import com.example.carrentapp.domain.model.Car
 import com.example.carrentapp.domain.model.Rental
 import com.example.carrentapp.domain.model.RentalStatus
 import com.example.carrentapp.domain.model.ReserveResult
+import com.example.carrentapp.domain.repository.CarRepository
 import com.example.carrentapp.domain.repository.RentalReminders
 import com.example.carrentapp.domain.repository.RentalRepository
 
 class ReserveCarUseCase(
     private val repo: RentalRepository,
     private val reminders: RentalReminders,
+    private val carRepository: CarRepository,
     private val now: () -> Long = { System.currentTimeMillis() }
 ) {
     suspend operator fun invoke(car: Car): ReserveResult {
@@ -25,6 +27,7 @@ class ReserveCarUseCase(
                 finishedAt = null,
             )
         )
+        carRepository.setCarAvailability(car.id, false)
         reminders.scheduleReservationReminder()
         return ReserveResult.Success
     }

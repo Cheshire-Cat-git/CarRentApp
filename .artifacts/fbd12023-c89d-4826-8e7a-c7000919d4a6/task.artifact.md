@@ -1,0 +1,6 @@
+- [x] Step 1: Hilt Migration (Replacing AppContainer)
+- [x] Step 2: Cars Screen on MVP + RxJava
+- [x] Step 3: Firebase Push (FCM) & Crashlytics
+- [x] Step 4: Espresso UI Tests
+- [x] Step 5: R8 and Release Build Configuration
+- [x] Step 6: README Updates

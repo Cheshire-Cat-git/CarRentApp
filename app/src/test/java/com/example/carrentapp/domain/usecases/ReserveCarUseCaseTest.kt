@@ -4,6 +4,7 @@ import com.example.carrentapp.domain.model.Car
 import com.example.carrentapp.domain.model.RentalStatus
 import com.example.carrentapp.domain.model.ReserveResult
 import com.example.carrentapp.domain.usecases.trip.ReserveCarUseCase
+import com.example.carrentapp.fakes.FakeCarRepository
 import com.example.carrentapp.fakes.FakeRentalReminders
 import com.example.carrentapp.fakes.FakeRentalRepository
 import kotlinx.coroutines.runBlocking
@@ -16,6 +17,7 @@ class ReserveCarUseCaseTest {
 
     private lateinit var rentalRepository: FakeRentalRepository
     private lateinit var reminders: FakeRentalReminders
+    private lateinit var carRepository: FakeCarRepository
     private lateinit var reserveCarUseCase: ReserveCarUseCase
 
     private val testCar = Car(
@@ -32,7 +34,8 @@ class ReserveCarUseCaseTest {
     fun setUp() {
         rentalRepository = FakeRentalRepository()
         reminders = FakeRentalReminders()
-        reserveCarUseCase = ReserveCarUseCase(rentalRepository, reminders) { 1_000_000L }
+        carRepository = FakeCarRepository()
+        reserveCarUseCase = ReserveCarUseCase(rentalRepository, reminders, carRepository) { 1_000_000L }
     }
 
     @Test
@@ -44,6 +47,7 @@ class ReserveCarUseCaseTest {
         assertEquals("1", currentRental?.carId)
         assertEquals(RentalStatus.RESERVED, currentRental?.status)
         assertTrue(reminders.isReservationReminderScheduled)
+        assertEquals(false, carRepository.availabilityMap["1"])
     }
 
     @Test

@@ -9,9 +9,13 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.carrentapp.domain.model.RentalRules
 import com.example.carrentapp.domain.repository.RentalReminders
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 
-class WorkManagerRentalReminders(context: Context) : RentalReminders {
+class WorkManagerRentalReminders @Inject constructor(
+    @ApplicationContext context: Context
+) : RentalReminders {
 
     private val workManager = WorkManager.getInstance(context.applicationContext)
 

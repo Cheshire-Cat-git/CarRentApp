@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.example.carrentapp.domain.model.RentalStatus
-import com.example.carrentapp.presentation.common.appContainer
+import com.example.carrentapp.di.workerEntryPoint
 
 class ReservationReminderWorker(
     context: Context,
@@ -12,7 +12,8 @@ class ReservationReminderWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val rental = applicationContext.appContainer().rentalRepository.getCurrent()
+        val entryPoint = applicationContext.workerEntryPoint()
+        val rental = entryPoint.rentalRepository().getCurrent()
         if (rental?.status == RentalStatus.RESERVED) {
             Notifications.showReminder(
                 applicationContext,

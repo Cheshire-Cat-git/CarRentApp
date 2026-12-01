@@ -1,5 +1,6 @@
 package com.example.carrentapp.presentation.common
 
+import android.os.Build
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
@@ -8,11 +9,24 @@ import com.example.carrentapp.R
 
 class BiometricAuthenticator(private val activity: FragmentActivity) {
 
-    private val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG
+    private val allowsDeviceCredential = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+
+    private val authenticators: Int =
+        if (allowsDeviceCredential) {
+            BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        } else {
+            BiometricManager.Authenticators.BIOMETRIC_STRONG
+        }
 
     fun status(): Int = BiometricManager.from(activity).canAuthenticate(authenticators)
 
-    fun authenticate(onSuccess: () -> Unit, onFailure: (String) -> Unit) {
+    fun authenticate(
+        title: String,
+        subtitle: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
         val executor = ContextCompat.getMainExecutor(activity)
 
         val prompt = BiometricPrompt(
@@ -24,16 +38,23 @@ class BiometricAuthenticator(private val activity: FragmentActivity) {
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    onFailure(errString.toString())
+                    val cancelledByUser = errorCode == BiometricPrompt.ERROR_USER_CANCELED ||
+                        errorCode == BiometricPrompt.ERROR_NEGATIVE_BUTTON ||
+                        errorCode == BiometricPrompt.ERROR_CANCELED
+                    if (!cancelledByUser) onError(errString.toString())
                 }
-            },
+            }
         )
 
         val info = BiometricPrompt.PromptInfo.Builder()
-            .setTitle(activity.getString(R.string.biometric_title))
-            .setSubtitle(activity.getString(R.string.biometric_subtitle))
+            .setTitle(title)
+            .setSubtitle(subtitle)
             .setAllowedAuthenticators(authenticators)
-            .setNegativeButtonText(activity.getString(R.string.biometric_cancel))
+            .apply {
+                if (!allowsDeviceCredential) {
+                    setNegativeButtonText(activity.getString(R.string.biometric_cancel))
+                }
+            }
             .build()
 
         prompt.authenticate(info)

@@ -5,10 +5,14 @@ import androidx.core.content.edit
 import com.example.carrentapp.domain.model.Rental
 import com.example.carrentapp.domain.model.RentalStatus
 import com.example.carrentapp.domain.repository.RentalRepository
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import javax.inject.Inject
 
-class SharedPrefsRentalRepository(context: Context) : RentalRepository {
+class SharedPrefsRentalRepository @Inject constructor(
+    @ApplicationContext context: Context
+) : RentalRepository {
 
     private val prefs = context.getSharedPreferences("rental_prefs", Context.MODE_PRIVATE)
     private val _rentalFlow = MutableStateFlow<Rental?>(null)

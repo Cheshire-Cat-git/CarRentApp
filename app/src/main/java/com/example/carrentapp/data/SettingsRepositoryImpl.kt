@@ -4,8 +4,12 @@ import android.content.Context
 import androidx.core.content.edit
 import com.example.carrentapp.domain.model.ThemeMode
 import com.example.carrentapp.domain.repository.SettingsRepository
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 
-class SettingsRepositoryImpl(context: Context) : SettingsRepository {
+class SettingsRepositoryImpl @Inject constructor(
+    @ApplicationContext context: Context
+) : SettingsRepository {
 
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 

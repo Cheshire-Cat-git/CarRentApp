@@ -6,12 +6,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.carrentapp.domain.model.Car
 import com.example.carrentapp.domain.usecases.cars.GetAvailableCarsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-
-class MapViewModel(
+@HiltViewModel
+class MapViewModel @Inject constructor(
     private val getAvailableCars: GetAvailableCarsUseCase
 ) : ViewModel() {
 

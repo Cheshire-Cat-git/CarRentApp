@@ -17,7 +17,8 @@ import com.example.carrentapp.R
 import com.example.carrentapp.databinding.FragmentMapBinding
 import com.example.carrentapp.domain.model.Car
 import com.example.carrentapp.presentation.cars.SelectedCarViewModel
-import com.example.carrentapp.presentation.common.appContainer
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -28,16 +29,15 @@ import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-
+@AndroidEntryPoint
 class MapFragment : Fragment(), OnMapReadyCallback {
 
     private var _binding: FragmentMapBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: MapViewModel by viewModels {
-        requireContext().appContainer().mapViewModelFactory
-    }
+    private val viewModel: MapViewModel by viewModels()
 
     private val selectedCarViewModel: SelectedCarViewModel by activityViewModels()
 
@@ -61,11 +61,23 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
         iconFactory = MarkerIconFactory(requireContext())
 
+        checkGooglePlayServices()
+
         val mapFragment = childFragmentManager.findFragmentById(R.id.mapContainer) as? SupportMapFragment
         mapFragment?.getMapAsync(this)
 
         setupSheet()
         observeViewModel()
+    }
+
+    private fun checkGooglePlayServices() {
+        val googleApiAvailability = GoogleApiAvailability.getInstance()
+        val resultCode = googleApiAvailability.isGooglePlayServicesAvailable(requireContext())
+        if (resultCode != ConnectionResult.SUCCESS) {
+            if (googleApiAvailability.isUserResolvableError(resultCode)) {
+                googleApiAvailability.getErrorDialog(this, resultCode, 9000)?.show()
+            }
+        }
     }
 
     private fun setupSheet() {

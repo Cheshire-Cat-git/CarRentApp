@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.example.carrentapp.domain.model.FinishResult
-import com.example.carrentapp.presentation.common.appContainer
+import com.example.carrentapp.di.workerEntryPoint
 
 class SaveTripWorker(
     context: Context,
@@ -12,11 +12,11 @@ class SaveTripWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val container = applicationContext.appContainer()
-        val pending = container.rentalRepository.getCurrent()
+        val entryPoint = applicationContext.workerEntryPoint()
+        val pending = entryPoint.rentalRepository().getCurrent()
         if (pending?.finishedAt == null) return Result.success()
 
-        return when (container.finishRentalUseCase()) {
+        return when (entryPoint.finishRentalUseCase()()) {
             FinishResult.Saved -> {
                 Notifications.showReminder(
                     applicationContext,

@@ -1,5 +1,7 @@
 package com.example.carrentapp.presentation.profile
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,20 +15,20 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.carrentapp.R
 import com.example.carrentapp.databinding.FragmentProfileBinding
 import com.example.carrentapp.domain.model.ThemeMode
-import com.example.carrentapp.presentation.common.appContainer
 import com.example.carrentapp.presentation.common.applyToApp
 import com.example.carrentapp.presentation.common.openAuthScreen
 import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.messaging.FirebaseMessaging
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: ProfileViewModel by viewModels {
-        requireContext().appContainer().profileViewModelFactory
-    }
+    private val viewModel: ProfileViewModel by viewModels()
 
     private val tripsAdapter = TripsAdapter()
 
@@ -48,6 +50,7 @@ class ProfileFragment : Fragment() {
         setupSettings()
         setupTrips()
         setupLogout()
+        setupDeveloperTools()
     }
 
     private fun setupSettings() {
@@ -114,7 +117,25 @@ class ProfileFragment : Fragment() {
 
         binding.logoutButton.setOnClickListener {
             viewModel.onLogoutClick()
-            requireContext().openAuthScreen()
+            requireContext().openAuthScreen(signIn = true)
+        }
+    }
+
+    private fun setupDeveloperTools() {
+        binding.crashButton.setOnClickListener {
+            throw RuntimeException("Test crash from the Profile screen")
+        }
+
+        binding.copyTokenButton.setOnClickListener {
+            FirebaseMessaging.getInstance().token
+                .addOnSuccessListener { token ->
+                    val clipboard = requireContext().getSystemService(ClipboardManager::class.java)
+                    clipboard.setPrimaryClip(ClipData.newPlainText("FCM token", token))
+                    Snackbar.make(binding.root, R.string.dev_token_copied, Snackbar.LENGTH_SHORT).show()
+                }
+                .addOnFailureListener {
+                    Snackbar.make(binding.root, R.string.dev_token_failed, Snackbar.LENGTH_SHORT).show()
+                }
         }
     }
 

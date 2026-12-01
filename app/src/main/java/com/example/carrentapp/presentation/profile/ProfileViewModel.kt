@@ -14,6 +14,8 @@ import com.example.carrentapp.domain.usecases.login.LogoutUseCase
 import com.example.carrentapp.domain.usecases.trip.ObserveRentalUseCase
 import com.example.carrentapp.domain.usecases.trip.ObserveTripsUseCase
 import com.example.carrentapp.domain.usecases.trip.RefreshTripsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.map
@@ -22,7 +24,8 @@ import kotlinx.coroutines.launch
 
 data class TripSummary(val count: Int, val total: Double)
 
-class ProfileViewModel(
+@HiltViewModel
+class ProfileViewModel @Inject constructor(
     getUserEmail: GetUserEmailUseCase,
     observeRental: ObserveRentalUseCase,
     observeTrips: ObserveTripsUseCase,

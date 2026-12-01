@@ -73,4 +73,31 @@
     <string name="reminder_reservation_expired_title">Reservation expired</string>
     <string name="reminder_reservation_expired_text">%1$s has been released</string>
     <string name="rental_reservation_inactive">The reservation is no longer active</string>
+    <string name="profile_developer_tools">Developer tools</string>
+    <string name="dev_copy_push_token">Copy push token</string>
+    <string name="dev_test_crash">Test crash (Crashlytics)</string>
+    <string name="dev_token_copied">Push token copied</string>
+    <string name="dev_token_failed">Couldn\'t get the push token</string>
+    <string name="auth_title">Car to Share</string>
+    <string name="auth_title_welcome_back">Welcome back</string>
+    <string name="auth_subtitle_locked">Unlock to continue</string>
+    <string name="auth_subtitle_sign_up">Create an account to rent a car</string>
+    <string name="auth_subtitle_sign_in">Sign in to rent a car</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_create_account">Create account</string>
+    <string name="auth_unlock">Unlock</string>
+    <string name="auth_use_password">Use password instead</string>
+    <string name="auth_switch_to_sign_in">Already have an account? Sign in</string>
+    <string name="auth_switch_to_sign_up">New here? Create an account</string>
+    <string name="error_passwords_dont_match">Passwords don\'t match</string>
+
+    <string name="auth_biometric_title">Unlock Car to Share</string>
+    <string name="auth_biometric_subtitle">Confirm it\'s you</string>
+    <string name="auth_biometric_unavailable">Set up a fingerprint or screen lock, or sign in with your password</string>
+
+    <string name="auth_error_email_in_use">An account with this email already exists</string>
+    <string name="auth_error_weak_password">The password is too weak</string>
+    <string name="auth_error_invalid_credentials">Wrong email or password</string>
+    <string name="auth_error_network">No connection. Check your internet and try again</string>
+    <string name="auth_error_unknown">Something went wrong. Try again</string>
 </resources>

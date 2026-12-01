@@ -17,8 +17,12 @@ import com.example.carrentapp.domain.model.Rental
 import com.example.carrentapp.domain.model.RentalStatus
 import com.example.carrentapp.domain.model.calculateCost
 import com.example.carrentapp.domain.model.reservationExpiresAt
+import com.example.carrentapp.domain.repository.RentalRepository
+import com.example.carrentapp.domain.usecases.trip.CancelReservationUseCase
+import com.example.carrentapp.domain.usecases.trip.ExpireReservationUseCase
+import com.example.carrentapp.domain.usecases.trip.ObserveRentalUseCase
 import com.example.carrentapp.presentation.MainActivity
-import com.example.carrentapp.presentation.common.appContainer
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -29,15 +33,20 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
+@AndroidEntryPoint
 class RentalService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var observeJob: Job? = null
     private var expiryJob: Job? = null
 
-    private val container get() = applicationContext.appContainer()
+    @Inject lateinit var rentalRepository: RentalRepository
+    @Inject lateinit var observeRentalUseCase: ObserveRentalUseCase
+    @Inject lateinit var cancelReservationUseCase: CancelReservationUseCase
+    @Inject lateinit var expireReservationUseCase: ExpireReservationUseCase
 
     private val notificationManager by lazy {
         getSystemService(NotificationManager::class.java)
@@ -52,10 +61,10 @@ class RentalService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_CANCEL) {
-            scope.launch { container.cancelReservationUseCase() }
+            scope.launch { cancelReservationUseCase() }
         }
 
-        val rental = container.rentalRepository.getCurrent()
+        val rental = rentalRepository.getCurrent()
         ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(rental), foregroundType())
 
         if (observeJob == null) {
@@ -65,7 +74,7 @@ class RentalService : Service() {
     }
 
     private suspend fun observeRental() {
-        combine(container.observeRentalUseCase(), ticker()) { rental, _ -> rental }
+        combine(observeRentalUseCase(), ticker()) { rental, _ -> rental }
             .collect { rental ->
                 when {
                     rental != null && rental.status == RentalStatus.RESERVED -> {
@@ -91,7 +100,7 @@ class RentalService : Service() {
         expiryJob?.cancel()
         expiryJob = scope.launch {
             delay((rental.reservationExpiresAt() - System.currentTimeMillis()).coerceAtLeast(0).milliseconds)
-            if (container.expireReservationUseCase()) {
+            if (expireReservationUseCase()) {
                 Notifications.showReminder(
                     applicationContext,
                     Notifications.ID_RESERVATION_EXPIRED,
@@ -207,7 +216,7 @@ class RentalService : Service() {
     override fun onTaskRemoved(rootIntent: Intent?) {
         notificationManager.notify(
             NOTIFICATION_ID,
-            buildNotification(container.rentalRepository.getCurrent())
+            buildNotification(rentalRepository.getCurrent())
         )
         super.onTaskRemoved(rootIntent)
     }

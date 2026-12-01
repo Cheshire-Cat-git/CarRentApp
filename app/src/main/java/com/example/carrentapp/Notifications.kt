@@ -19,6 +19,7 @@ object Notifications {
     const val ID_RESERVATION_REMINDER = 2001
     const val ID_TRIP_SAVED = 2002
     const val ID_RESERVATION_EXPIRED = 2003
+    const val ID_PUSH = 2004
 
     fun createChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)

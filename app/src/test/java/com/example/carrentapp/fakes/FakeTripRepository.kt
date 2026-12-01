@@ -10,15 +10,17 @@ class FakeTripRepository : TripRepository {
     private val tripsFlow = MutableStateFlow<List<Trip>>(emptyList())
     var shouldFailAdd: Boolean = false
 
-    override fun observeTrips(): Flow<List<Trip>> = tripsFlow
+    override fun observeTrips(userId: String): Flow<List<Trip>> = tripsFlow
 
-    override suspend fun addTrip(trip: Trip) {
-        if (shouldFailAdd) throw RuntimeException("Database error")
+    override suspend fun addTrip(userId: String, trip: Trip): Result<Unit> {
+        if (shouldFailAdd) return Result.failure(RuntimeException("Database error"))
         tripsList.add(trip)
         tripsFlow.value = tripsList.toList()
+        return Result.success(Unit)
     }
 
-    override suspend fun refreshTrips() {
+    override suspend fun refresh(userId: String): Result<Unit> {
         tripsFlow.value = tripsList.toList()
+        return Result.success(Unit)
     }
 }

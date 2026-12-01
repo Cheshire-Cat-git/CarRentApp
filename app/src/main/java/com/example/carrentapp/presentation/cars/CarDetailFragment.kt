@@ -18,19 +18,17 @@ import com.example.carrentapp.domain.model.Rental
 import com.example.carrentapp.domain.model.RentalStatus
 import com.example.carrentapp.domain.model.calculateCost
 import com.example.carrentapp.domain.model.reservationExpiresAt
-import com.example.carrentapp.presentation.common.appContainer
 import com.example.carrentapp.presentation.rental.RentalViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-
+@AndroidEntryPoint
 class CarDetailFragment : Fragment() {
 
     private var _binding: FragmentCarDetailBinding? = null
     private val binding get() = _binding!!
 
     private val selectedCarViewModel: SelectedCarViewModel by activityViewModels()
-    private val rentalViewModel: RentalViewModel by activityViewModels {
-        requireContext().appContainer().rentalViewModelFactory
-    }
+    private val rentalViewModel: RentalViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
