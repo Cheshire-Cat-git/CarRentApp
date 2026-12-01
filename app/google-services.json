@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1046360652009",
+    "project_id": "car-for-rent-975b3",
+    "storage_bucket": "car-for-rent-975b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1046360652009:android:be0b8e8d32c3635b881878",
+        "android_client_info": {
+          "package_name": "com.example.carrentapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1046360652009-0g7342seq29m666k27bj3tltdbuf5a80.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpa-uoBY16YPODaMby8E_Pzm8JYLQpSek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1046360652009-0g7342seq29m666k27bj3tltdbuf5a80.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
